@@ -21,8 +21,6 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          registry-url: https://nexus.voguh.me/repository/npm-hosted/
-          scope: '@voguh'
 
       - name: Check tag against package version
         run: |
@@ -41,9 +39,14 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Publish to Nexus
+      - name: Configure Nexus credentials
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NEXUS_TOKEN }}
+          NEXUS_TOKEN: ${{ secrets.NEXUS_TOKEN }}
+        run: |
+          registry=$(npm config get @voguh:registry)
+          echo "${registry#https:}:_authToken=$NEXUS_TOKEN" >> .npmrc
+
+      - name: Publish to Nexus
         run: |
           version=$(node -p "require('./package.json').version")
           case "$version" in
