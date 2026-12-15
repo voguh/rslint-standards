@@ -1,0 +1,55 @@
+{
+    "includes": ["./src/**/*", "./tools/**/*"],
+    "excludes": ["**/node_modules", "**/tsconfig*.json", "jsconfig.json", "pnpm-lock.yaml"],
+    "plugins": [
+        "npm:@dprint/typescript@0.104.1",
+        "npm:@dprint/json@0.28.3",
+        "npm:@dprint/markdown@0.31.0",
+        "npm:@dprint/toml@0.11.3",
+        "npm:@dprint/dockerfile@0.11.0",
+        "npm:@dprint/sql@0.6.3",
+        "npm:@dprint/ini@0.2.0",
+        "npm:dprint-plugin-yaml@0.6.0",
+        "npm:dprint-plugin-markup@0.28.0",
+        "npm:dprint-plugin-malva@0.16.2"
+    ],
+    "lineWidth": 120,
+    "indentWidth": 4,
+    "useTabs": false,
+    "newLineKind": "lf",
+    "typescript": {
+        "semicolons": "prefer",
+        "quoteStyle": "preferDouble",
+        "quoteProps": "preserve",
+        "jsx.quoteStyle": "preferDouble",
+        "trailingCommas": "never",
+        "useBraces": "always",
+        "bracePosition": "sameLine",
+        "singleBodyPosition": "nextLine",
+        "nextControlFlowPosition": "sameLine",
+        "operatorPosition": "nextLine",
+        "arrowFunction.useParentheses": "force",
+        "functionExpression.spaceAfterFunctionKeyword": true,
+        "constructorType.spaceAfterNewKeyword": true,
+        "constructSignature.spaceAfterNewKeyword": true,
+        "binaryExpression.linePerExpression": true,
+        "conditionalExpression.useNestedIndentation": true,
+        "conditionalType.useNestedIndentation": true,
+        "jsxExpressionContainer.preferSingleLine": false,
+        "jsx.bracketPosition": "nextLine",
+        "jsx.multiLineParens": "prefer",
+        "module.sortImportDeclarations": "maintain",
+        "module.sortExportDeclarations": "maintain",
+        "importDeclaration.sortNamedImports": "maintain",
+        "exportDeclaration.sortNamedExports": "maintain"
+    },
+    "json": {
+        "packageJson.applyConventions": false
+    },
+    "markdown": {
+        "textWrap": "never"
+    },
+    "yaml": {
+        "indentWidth": 2
+    }
+}

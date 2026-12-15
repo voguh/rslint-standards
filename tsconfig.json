@@ -1,0 +1,7 @@
+{
+    "include": ["__tests__/fixtures/**/*"],
+    "compilerOptions": {
+        "strict": true,
+        "noEmit": true
+    }
+}

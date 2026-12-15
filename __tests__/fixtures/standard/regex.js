@@ -1,0 +1,17 @@
+export const control = /\x00/; // expect: no-control-regex
+export const controlOk = /\x20/;
+export const emptyClass = /[]/; // expect: no-empty-character-class
+export const nonEmptyClass = /[a]/;
+export const invalid = new RegExp("["); // expect: no-invalid-regexp, prefer-regex-literals
+export const valid = new RegExp(invalid, "g");
+export const misleading = /^[Á]$/; // expect: no-misleading-character-class
+export const regexSpaces = /a   b/; // expect: no-regex-spaces
+export const singleSpace = /a b/;
+export const backreference = /(a)|\1b/; // expect: no-useless-backreference
+export const backreferenceOk = /(a)\1/;
+export const escapeBad = "\d"; // expect: no-useless-escape
+export const escapeRegex = /\a/; // expect: no-useless-escape
+export const escapeOk = "\n";
+export const literal = /a+/;
+export const wrapped = new RegExp(/a+/); // expect: prefer-regex-literals
+export const dynamic = new RegExp(escapeOk);
