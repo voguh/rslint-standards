@@ -63,8 +63,8 @@ Antes de registrar, descartar erro de config: opções da regra, plugin, parser,
 
 ## Release
 
-1. Subir a mesma versão no `package.json` da raiz e dos quatro pacotes.
-2. Criar e enviar a tag `v<versão>`.
+1. Subir a versão da raiz e dos quatro pacotes: `pnpm bump 1.0.0`. Aceita também `major`, `minor`, `patch` e `prerelease`.
+2. Fazer o commit e enviar a tag `v<versão>`.
 
 O workflow `Publish` para antes do build se a tag não bater com as versões ou se alguma delas já estiver no Nexus. Versão com hífen, como `1.0.0-rc.0`, sai com a dist-tag `next`; as demais, com `latest`.
 
