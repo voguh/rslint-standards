@@ -1,7 +1,7 @@
 {
   "name": "@voguh/rslint-standards",
   "description": "My personal RSLint configuration",
-  "version": "0.2.0-rc.0",
+  "version": "0.2.0",
   "author": "Voguh <voguhofc@protonmail.com>",
   "license": "MIT",
   "repository": {

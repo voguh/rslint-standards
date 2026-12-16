@@ -1,7 +1,7 @@
 {
   "name": "@voguh/standards-common",
   "description": "Rule tables and bundled plugins shared by the Voguh linter standards",
-  "version": "0.2.0-rc.0",
+  "version": "0.2.0",
   "author": "Voguh <voguhofc@protonmail.com>",
   "license": "MIT",
   "repository": {
