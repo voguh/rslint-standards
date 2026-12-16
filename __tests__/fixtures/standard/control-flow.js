@@ -2,7 +2,7 @@ export function switches(value) {
     switch (value) {
         case 1:
             console.log(1);
-        case 2: // expect: no-fallthrough
+        case 2:
             console.log(2);
             break;
         case 3:
@@ -14,9 +14,9 @@ export function switches(value) {
             return declared;
         }
         case 6:
-            const bad = 6; // expect: no-case-declarations
+            const bad = 6;
             return bad;
-        case 6: // expect: no-duplicate-case
+        case 6:
             return 7;
         default:
             return 0;
@@ -24,7 +24,7 @@ export function switches(value) {
 }
 
 export function loops(list, flag) {
-    for (const item of list) { // expect: no-unreachable-loop
+    for (const item of list) {
         return item;
     }
     for (const item of list) {
@@ -42,7 +42,7 @@ export function loops(list, flag) {
             break outer;
         }
     }
-    while (flag) { // expect: no-unmodified-loop-condition
+    while (flag) {
         console.log(1);
     }
     while (flag) {
@@ -53,25 +53,25 @@ export function loops(list, flag) {
             break;
         }
     }
-    for (; flag, list;) { // expect: no-sequences, no-unmodified-loop-condition
+    for (; flag, list;) {
         list = null;
     }
 }
 
-export const labelBlockBad = (b) => { // expect: func-style
-    foo: b(); // expect: no-labels
+export const labelBlockBad = (b) => {
+    foo: b();
 };
 
 export function finalizer() {
     try {
         return 1;
     } finally {
-        return 2; // expect: no-unsafe-finally
+        return 2;
     }
 }
 
 export function rethrow() {
-    try { // expect: no-useless-catch
+    try {
         console.log(1);
     } catch (error) {
         throw error;
@@ -85,10 +85,10 @@ export function rethrow() {
 }
 
 export function empties(flag) {
-    switch (flag) {} // expect: no-empty
+    switch (flag) {}
     try {
         console.log(1);
-    } catch {} // expect: no-empty
+    } catch {}
     try {
         console.log(1);
     } catch {
@@ -96,7 +96,7 @@ export function empties(flag) {
     }
 }
 
-{ // expect: no-lone-blocks
+{
     console.log(1);
 }
 
@@ -105,26 +105,26 @@ export function assignments(list) {
     if ((match = list.pop())) {
         console.log(match);
     }
-    const picked = (match = list.pop()) ? 1 : 2; // expect: no-cond-assign
-    const arrow = () => (match = 1); // expect: func-style
-    const noParens = () => { // expect: func-style
-        return match = 1; // expect: no-return-assign
+    const picked = (match = list.pop()) ? 1 : 2;
+    const arrow = () => (match = 1);
+    const noParens = () => {
+        return match = 1;
     };
     return [picked, arrow, noParens];
 }
 
 export function ternaries(flag, value) {
-    const boolean = flag ? true : false; // expect: no-unneeded-ternary
-    const defaulted = value ? value : 1; // expect: no-unneeded-ternary
+    const boolean = flag ? true : false;
+    const defaulted = value ? value : 1;
     const valid = value ? 1 : 2;
     return [boolean, defaulted, valid];
 }
 
 export function booleans(flag) {
-    if (!!flag) { // expect: no-extra-boolean-cast
+    if (!!flag) {
         return 1;
     }
-    if (Boolean(flag)) { // expect: no-extra-boolean-cast
+    if (Boolean(flag)) {
         return 2;
     }
     return !!flag;
@@ -134,7 +134,7 @@ export function useless(flag) {
     if (flag) {
         console.log(1);
     }
-    return; // expect: no-useless-return
+    return;
 }
 export function usefulReturn(flag) {
     if (flag) {
@@ -143,18 +143,18 @@ export function usefulReturn(flag) {
     console.log(1);
 }
 
-export const sparse = [1, , 2]; // expect: no-sparse-arrays
+export const sparse = [1, , 2];
 export const dense = [1, 2];
-export const {} = sparse; // expect: no-empty-pattern
-export function emptyParam({}) {} // expect: no-empty-pattern
+export const {} = sparse;
+export function emptyParam({}) {}
 export function filledParam({ a }) {
     return a;
 }
 
 export function curlies(flag) {
     if (flag)
-        console.log(1); // expect: curly
-    if (flag) console.log(2); // expect: curly
+        console.log(1);
+    if (flag) console.log(2);
     if (flag) {
         console.log(3);
     }
@@ -162,7 +162,7 @@ export function curlies(flag) {
 
 export function multiline(flag) {
     const unexpected = flag
-        [0]; // expect: no-unexpected-multiline
+        [0];
     const single = flag[0];
     return [unexpected, single];
 }

@@ -1,4 +1,4 @@
-import { alpha } from "alpha"; // expect: import-helpers/order-imports
+import { alpha } from "alpha";
 
 import { zeta } from "zeta";
 

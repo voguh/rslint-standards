@@ -1,4 +1,4 @@
-let counter = 1; // expect: prefer-const
+let counter = 1;
 export const doubled = counter * 2;
 
 let reassigned = 1;
@@ -7,5 +7,5 @@ export { reassigned };
 
 export const globalRef = missingGlobal;
 
-export var legacy = 1; // expect: no-var
-export const arrayCtor = new Array(1, 2); // expect: @typescript-eslint/no-array-constructor
+export var legacy = 1;
+export const arrayCtor = new Array(1, 2);

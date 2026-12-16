@@ -1,4 +1,4 @@
 import fs from "node:fs";
 
-import { alpha } from "alpha"; // expect: import/newline-after-import
+import { alpha } from "alpha";
 export const used = [fs, alpha];

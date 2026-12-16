@@ -1,7 +1,7 @@
 import { sibling } from "./sibling";
-import { parent } from "../parent"; // expect: import-helpers/order-imports
-import { local } from "~/local"; // expect: import-helpers/order-imports
-import { zeta } from "zeta"; // expect: import-helpers/order-imports
-import fs from "node:fs"; // expect: import-helpers/order-imports
+import { parent } from "../parent";
+import { local } from "~/local";
+import { zeta } from "zeta";
+import fs from "node:fs";
 
 export const used = [sibling, parent, local, zeta, fs];

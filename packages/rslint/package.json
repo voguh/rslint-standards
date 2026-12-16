@@ -1,0 +1,38 @@
+{
+  "name": "@voguh/rslint-standards",
+  "description": "My personal RSLint configuration",
+  "version": "0.2.0-rc.0",
+  "author": "Voguh <voguhofc@protonmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voguh/eslint-standards.git",
+    "directory": "packages/rslint"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test __tests__/rslint.test.mjs"
+  },
+  "exports": {
+    ".": "./src/common.js",
+    "./formatter": "./src/formatter.js",
+    "./jest": "./src/jest.js",
+    "./react": "./src/react.js",
+    "./typescript": "./src/typescript.js"
+  },
+  "files": [
+    "src/",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@voguh/standards-common": "workspace:*"
+  },
+  "devDependencies": {
+    "@rslint/core": "0.11.0"
+  },
+  "peerDependencies": {
+    "@rslint/core": "^0.10.1 || ^0.11.0"
+  }
+}

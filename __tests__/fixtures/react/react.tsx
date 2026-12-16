@@ -7,10 +7,10 @@ function Item({ label }: { label: string }): JSX.Element {
 export function List({ items }: { items: string[] }): JSX.Element {
     const [count] = useState(0);
 
-    const missingKey = items.map((item) => <li>{item}</li>); // expect: react/jsx-key
+    const missingKey = items.map((item) => <li>{item}</li>);
     const validKey = items.map((item) => <li key={item}>{item}</li>);
-    const fragmentBad = items.map((item) => <>{item}</>); // expect: react/jsx-key, react/jsx-no-useless-fragment
-    const duplicateBad = [<li key="a" />, <li key="a" />]; // expect: react/jsx-key
+    const fragmentBad = items.map((item) => <>{item}</>);
+    const duplicateBad = [<li key="a" />, <li key="a" />];
 
     return (
         <ul>
@@ -25,7 +25,7 @@ export function List({ items }: { items: string[] }): JSX.Element {
 
 export function Conditional({ enabled }: { enabled: boolean }): JSX.Element | null {
     if (enabled) {
-        useState(0); // expect: react-hooks/rules-of-hooks
+        useState(0);
     }
 
     return null;

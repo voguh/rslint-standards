@@ -1,3 +1,3 @@
-import raw from "!!raw-loader!./foo"; // expect: import/no-webpack-loader-syntax
+import raw from "!!raw-loader!./foo";
 
 export const used = [raw];

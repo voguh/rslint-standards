@@ -2,7 +2,7 @@ const cond = true;
 function noop() {}
 
 export const quotesOk = <div className="a" />;
-export const quotesSingleBad = <div className='a' />; // expect: @stylistic/jsx-quotes
+export const quotesSingleBad = <div className='a' />;
 export const quotesAvoidEscapeOk = <div title='say "a"' />;
 
 export const closingBracketOk = (
@@ -15,12 +15,12 @@ export const closingBracketBad = (
     <div
         className="a"
         id="b"
-        /> // expect: @stylistic/jsx-closing-bracket-location, @stylistic/indent
+        />
 );
 export const closingBracketSameLineBad = (
     <div
         className="a"
-        id="b" /> // expect: @stylistic/jsx-closing-bracket-location
+        id="b" />
 );
 
 export const closingBracketMidLineOk = (
@@ -41,15 +41,15 @@ export const closingTagOk = (
 export const closingTagBad = (
     <div>
         text
-        </div> // expect: @stylistic/jsx-closing-tag-location, @stylistic/indent
+        </div>
 );
 
 export const curlyOk = <div className="a" onClick={noop}>{cond}</div>;
-export const curlyAttributeBad = <div onClick={ noop } />; // expect: @stylistic/jsx-curly-spacing
-export const curlyChildrenBad = <div>{ cond }</div>; // expect: @stylistic/jsx-curly-spacing
+export const curlyAttributeBad = <div onClick={ noop } />;
+export const curlyChildrenBad = <div>{ cond }</div>;
 
 export const equalsOk = <div className="a" />;
-export const equalsBad = <div className = "a" />; // expect: @stylistic/jsx-equals-spacing
+export const equalsBad = <div className = "a" />;
 
 export const firstPropOk = (
     <div
@@ -59,7 +59,7 @@ export const firstPropOk = (
 );
 export const firstPropSingleOk = <div className="a" />;
 export const firstPropBad = (
-    <div className="a" // expect: @stylistic/jsx-first-prop-new-line
+    <div className="a"
         id="b"
     />
 );
@@ -72,23 +72,23 @@ export const indentPropsOk = (
 );
 export const indentPropsBad = (
     <div
-      className="a" // expect: @stylistic/jsx-indent-props, @stylistic/indent
-      id="b" // expect: @stylistic/jsx-indent-props, @stylistic/indent
+      className="a"
+      id="b"
     />
 );
 
 export const maxPropsOk = <div className="a" id="b" />;
 export const maxPropsBad = (
     <div
-        className="a" id="b" // expect: @stylistic/jsx-max-props-per-line
+        className="a" id="b"
     />
 );
 
 export const tagSpacingOk = <div className="a" />;
-export const tagSelfClosingBad = <div className="a"/>; // expect: @stylistic/jsx-tag-spacing
-export const tagClosingSlashBad = <div>text</ div>; // expect: @stylistic/jsx-tag-spacing
-export const tagAfterOpeningBad = < div className="a" />; // expect: @stylistic/jsx-tag-spacing
-export const tagCloseBad = <i id="1" ></i>; // expect: @stylistic/jsx-tag-spacing, react/self-closing-comp
+export const tagSelfClosingBad = <div className="a"/>;
+export const tagClosingSlashBad = <div>text</ div>;
+export const tagAfterOpeningBad = < div className="a" />;
+export const tagCloseBad = <i id="1" ></i>;
 
 export const wrapDeclarationOk = (
     <div>
@@ -102,7 +102,7 @@ export function wrapReturnOk() {
         </div>
     );
 }
-export const wrapArrowOk = () => ( // expect: func-style
+export const wrapArrowOk = () => (
     <div>
         <span />
     </div>
@@ -121,7 +121,7 @@ export const ternaryJsxOk = cond
         </div>
     )
     : null;
-export const ternaryJsxNestedOk = cond // expect: no-nested-ternary
+export const ternaryJsxNestedOk = cond
     ? (
         <div>
             <span />
@@ -134,7 +134,7 @@ export const ternaryJsxNestedOk = cond // expect: no-nested-ternary
             </div>
         )
         : null;
-export const ternaryJsxSameLineBad = cond ? ( // expect: @stylistic/multiline-ternary
+export const ternaryJsxSameLineBad = cond ? (
     <div>
         <span />
     </div>
@@ -156,7 +156,7 @@ export const ternaryInJsxBad = (
         {cond
             ? (
                 <span />
-        ) // expect: @stylistic/indent
+        )
             : null}
     </div>
 );

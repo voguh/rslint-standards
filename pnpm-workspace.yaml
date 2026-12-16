@@ -1,7 +1,8 @@
+packages:
+  - packages/*
 allowBuilds: {}
 autoInstallPeers: false
 blockExoticSubdeps: true
-injectWorkspacePackages: true
 minimumReleaseAge: 10080
 saveExact: true
 savePrefix: ""

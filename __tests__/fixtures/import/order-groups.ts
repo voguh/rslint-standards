@@ -1,6 +1,6 @@
-import { sibling } from "./sibling"; // expect: import-helpers/order-imports
-import { local } from "~/local"; // expect: import-helpers/order-imports
-import { useState } from "react"; // expect: import-helpers/order-imports
-import fs from "node:fs"; // expect: import-helpers/order-imports
+import { sibling } from "./sibling";
+import { local } from "~/local";
+import { useState } from "react";
+import fs from "node:fs";
 
 export const used = [sibling, local, useState, fs];

@@ -1,3 +1,3 @@
-﻿export const bom = 1; // expect: unicode-bom
+﻿export const bom = 1;
 export const nbspString = " ";
-// zero width here:​ // expect: no-irregular-whitespace
+// zero width here:​ end

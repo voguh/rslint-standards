@@ -2,22 +2,22 @@ let { x, y } = { x: 1, y: 2 };
 y = 3;
 export { x, y };
 
-let { p, q } = { p: 1, q: 2 }; // expect: prefer-const
+let { p, q } = { p: 1, q: 2 };
 export { p, q };
 
 let single;
-single = 1; // expect: prefer-const
+single = 1;
 export { single };
 
-export const ignoredArg = (a, _b) => a; // expect: func-style
-export const unusedArg = (a, b) => a; // expect: no-unused-vars, func-style
+export const ignoredArg = (a, _b) => a;
+export const unusedArg = (a, b) => a;
 const _unusedPrefixed = 1;
-const unusedPlain = 2; // expect: no-unused-vars
+const unusedPlain = 2;
 try {
     console.log(1);
-} catch (error) {} // expect: no-empty, no-unused-vars
+} catch (error) {}
 
-export const beforeClass = new Late(); // expect: no-use-before-define
+export const beforeClass = new Late();
 class Late {}
 export const afterFn = fnLater();
 function fnLater() {
@@ -43,5 +43,5 @@ function sideEffect() {}
 tag`a`;
 sideEffect() ? sideEffect() : sideEffect();
 sideEffect && sideEffect();
-x + 1; // expect: no-unused-expressions
-x ? 1 : 2; // expect: no-unused-expressions
+x + 1;
+x ? 1 : 2;

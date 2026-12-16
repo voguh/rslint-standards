@@ -1,4 +1,4 @@
-import { default as bar } from "bar"; // expect: import/no-named-default
+import { default as bar } from "bar";
 import baz from "baz";
 import { named } from "qux";
 

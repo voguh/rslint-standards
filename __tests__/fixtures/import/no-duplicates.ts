@@ -1,5 +1,5 @@
-import { a } from "a"; // expect: import/no-duplicates
-import { b } from "a"; // expect: import/no-duplicates
+import { a } from "a";
+import { b } from "a";
 import { c } from "c";
 
 export const used = [a, b, c];

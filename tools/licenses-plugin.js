@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const LICENSE_FILE = /^(licen[cs]e|copying)(\.|$)/i;
+const LICENSE_FILE = /^(licen[cs]e|copying)(\.|-|$)/i;
 
 function findPackage(file) {
     for (let dir = path.dirname(file); dir !== path.dirname(dir); dir = path.dirname(dir)) {
@@ -19,11 +19,18 @@ function findPackage(file) {
     throw new Error(`No package.json with a name above ${file}`);
 }
 
-function readLicense(pkg) {
+function licenseFile(pkg) {
     const name = fs.readdirSync(pkg.dir).find((entry) => LICENSE_FILE.test(entry));
-    const file = name ? path.join(pkg.dir, name) : path.join(__dirname, "licenses", `${pkg.name}.txt`);
 
-    return fs.readFileSync(file, "utf8").trim();
+    return name ? path.join(pkg.dir, name) : path.join(__dirname, "licenses", `${pkg.name.replace("/", "__")}.txt`);
+}
+
+function hasLicense(pkg) {
+    return fs.existsSync(licenseFile(pkg));
+}
+
+function readLicense(pkg) {
+    return fs.readFileSync(licenseFile(pkg), "utf8").trim();
 }
 
 function collectFiles(modules, files) {
@@ -56,8 +63,14 @@ module.exports = class LicensesPlugin {
                             packages.set(pkg.dir, pkg);
                         }
 
-                        const entries = [...packages.values()]
-                            .sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version))
+                        const sorted = [...packages.values()]
+                            .sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
+                        const missing = sorted.filter((pkg) => !hasLicense(pkg)).map((pkg) => pkg.name);
+                        if (missing.length > 0) {
+                            throw new Error(`No license text for ${chunk.name}: ${missing.join(", ")}`);
+                        }
+
+                        const entries = sorted
                             .map((pkg) => `${pkg.name} ${pkg.version} (${pkg.license})\n\n${readLicense(pkg)}\n`);
 
                         compilation.emitAsset(

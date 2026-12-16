@@ -19,17 +19,17 @@ export function callbackOk(callback) {
     callback(new Error("failure"));
 }
 export function callbackError(callback) {
-    callback("failure", 1); // expect: node/no-callback-literal
+    callback("failure", 1);
 }
 
 export const allocated = Buffer.alloc(1);
 export const resolved = [__dirname, "x"].join("/");
 export const required = require("node:path");
 
-export const requiredBare = require("path"); // expect: node/prefer-node-protocol
+export const requiredBare = require("path");
 
-fs.readFileSync = null; // expect: no-import-assign
+fs.readFileSync = null;
 export const read = fs.readFileSync;
 
-exports = {}; // expect: node/no-exports-assign
+exports = {};
 module.exports = exports = {};

@@ -1,34 +1,23 @@
 {
-  "name": "@voguh/rslint-standards",
-  "description": "My personal RSLint configuration",
-  "version": "0.1.1-rc.0",
-  "author": "Voguh <voguhofc@protonmail.com",
+  "name": "voguh-standards",
+  "version": "0.2.0-rc.0",
+  "private": true,
+  "author": "Voguh <voguhofc@protonmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voguh/eslint-standards.git"
+  },
   "packageManager": "pnpm@10.33.4",
   "scripts": {
-    "build": "rspack build",
-    "test": "node --test __tests__/"
-  },
-  "exports": {
-    ".": "./dist/common.js",
-    "./formatter": "./dist/formatter.js",
-    "./jest": "./dist/jest.js",
-    "./react": "./dist/react.js",
-    "./typescript": "./dist/typescript.js"
-  },
-  "files": [
-    "dist/",
-    "LICENSE"
-  ],
-  "peerDependencies": {
-    "@rslint/core": "^0.10.1 || ^0.11.0"
+    "build": "pnpm -r --if-present build",
+    "parity": "node tools/parity.mjs",
+    "test": "pnpm -r --if-present test"
   },
   "devDependencies": {
     "@rslint/core": "0.11.0",
-    "@rspack/cli": "2.3.7",
-    "@rspack/core": "2.3.7",
-    "@stylistic/eslint-plugin": "5.10.0",
     "@types/node": "26.6.11",
-    "eslint-plugin-import-helpers": "2.0.2"
+    "@voguh/rslint-standards": "workspace:*",
+    "@voguh/standards-common": "workspace:*"
   }
 }

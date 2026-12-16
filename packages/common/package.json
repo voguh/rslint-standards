@@ -1,0 +1,30 @@
+{
+  "name": "@voguh/standards-common",
+  "description": "Rule tables and bundled plugins shared by the Voguh linter standards",
+  "version": "0.2.0-rc.0",
+  "author": "Voguh <voguhofc@protonmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voguh/eslint-standards.git",
+    "directory": "packages/common"
+  },
+  "scripts": {
+    "build": "rspack build"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./plugins/import-helpers": "./dist/plugins/import-helpers/index.js",
+    "./plugins/stylistic": "./dist/plugins/stylistic/index.js"
+  },
+  "files": [
+    "dist/",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@rspack/cli": "2.3.7",
+    "@rspack/core": "2.3.7",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "eslint-plugin-import-helpers": "2.0.2"
+  }
+}

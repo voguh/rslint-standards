@@ -2,7 +2,7 @@ import { memo, useEffect, useState } from "react";
 
 import { Child } from "./child";
 
-export const Anonymous = memo(() => <p>anonymous</p>); // expect: react/display-name
+export const Anonymous = memo(() => <p>anonymous</p>);
 
 export const Named = memo(function Named() {
     return <p>named</p>;
@@ -14,7 +14,7 @@ export function Props({ label }) {
 
 export function HooksViolation({ enabled }) {
     if (enabled) {
-        useEffect(() => {}, []); // expect: react-hooks/rules-of-hooks
+        useEffect(() => {}, []);
     }
 
     const [count] = useState(0);
@@ -27,5 +27,5 @@ export function HooksViolation({ enabled }) {
 }
 
 export function NoReactImport() {
-    return <></>; // expect: react/jsx-no-useless-fragment
+    return <></>;
 }

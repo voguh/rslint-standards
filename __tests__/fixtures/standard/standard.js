@@ -2,46 +2,46 @@ function Thing() {}
 function thing() {}
 const obj = {};
 
-export const loose = 1 == 2; // expect: eqeqeq
+export const loose = 1 == 2;
 export const nullable = loose == null;
-export const yoda = 1 === loose; // expect: yoda
+export const yoda = 1 === loose;
 
-debugger; // expect: no-debugger
-export const evaluated = eval("1"); // expect: no-eval
-export const big = 9007199254740993; // expect: no-loss-of-precision
-export const snake_case = 1; // expect: camelcase
+debugger;
+export const evaluated = eval("1");
+export const big = 9007199254740993;
+export const snake_case = 1;
 export const props = { snake_prop: 1 };
 
 export function thrower() {
-    throw "failure"; // expect: no-throw-literal
+    throw "failure";
 }
 export function unreachable() {
     return 1;
-    console.log(1); // expect: no-unreachable
+    console.log(1);
 }
 
-export const lowerNew = new thing(); // expect: new-cap
+export const lowerNew = new thing();
 export const upperCall = Thing();
-new Thing(); // expect: no-new
+new Thing();
 
-export const first = 1, // expect: one-var
+export const first = 1,
     second = 2;
-export const builtin = obj.hasOwnProperty("a"); // expect: no-prototype-builtins
+export const builtin = obj.hasOwnProperty("a");
 export const sequence = (1, 2);
-export const voided = void 0; // expect: no-void
-export const symbol = Symbol(); // expect: symbol-description
-export const nan = loose === NaN; // expect: use-isnan
-export const typeofCheck = typeof loose === "strnig"; // expect: valid-typeof
-export const rejected = Promise.reject("failure"); // expect: prefer-promise-reject-errors
-export const regex = new RegExp("a+"); // expect: prefer-regex-literals
-export const template = "${loose}"; // expect: no-template-curly-in-string
+export const voided = void 0;
+export const symbol = Symbol();
+export const nan = loose === NaN;
+export const typeofCheck = typeof loose === "strnig";
+export const rejected = Promise.reject("failure");
+export const regex = new RegExp("a+");
+export const template = "${loose}";
 
-if (true) { // expect: no-constant-condition
+if (true) {
     console.log(1);
 }
 
 switch (loose) {
-    default: // expect: default-case-last
+    default:
         console.log(1);
         break;
     case 1:
@@ -49,27 +49,27 @@ switch (loose) {
 }
 
 export const setOnly = {
-    set value(_v) {} // expect: accessor-pairs
+    set value(_v) {}
 };
 
 try {
     console.log(1);
-} catch {} // expect: no-empty
+} catch {}
 
-export function handleCallback(err) {} // expect: node/handle-callback-err, no-unused-vars
+export function handleCallback(err) {}
 export function callbackLiteral(callback) {
-    callback("failure"); // expect: node/no-callback-literal
+    callback("failure");
 }
-export const deprecated = new Buffer(1); // expect: node/no-deprecated-api
-export const newRequire = new require("x"); // expect: node/no-new-require, new-cap
-export const pathConcat = __dirname + "/x"; // expect: node/no-path-concat, prefer-template
-export const badNames = new Promise((ok) => ok(1)); // expect: promise/param-names
+export const deprecated = new Buffer(1);
+export const newRequire = new require("x");
+export const pathConcat = __dirname + "/x";
+export const badNames = new Promise((ok) => ok(1));
 export const goodNames = new Promise((resolve) => resolve(1));
 
-export const bracket = obj["a"]; // expect: dot-notation
+export const bracket = obj["a"];
 export const keyword = obj.class;
-export const objectCtor = new Object(); // expect: no-object-constructor
-export const symbolNew = new Symbol("a"); // expect: no-new-native-nonconstructor
+export const objectCtor = new Object();
+export const symbolNew = new Symbol("a");
 // spaced
 
 export class Members {

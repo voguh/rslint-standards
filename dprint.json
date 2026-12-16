@@ -1,5 +1,5 @@
 {
-    "includes": ["./src/**/*", "./tools/**/*"],
+    "includes": ["./packages/*/src/**/*", "./packages/*/__tests__/**/*", "./tools/**/*"],
     "excludes": ["**/node_modules", "**/tsconfig*.json", "jsconfig.json", "pnpm-lock.yaml"],
     "plugins": [
         "npm:@dprint/typescript@0.104.1",

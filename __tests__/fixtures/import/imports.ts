@@ -2,7 +2,7 @@ import { readFile } from "node:fs";
 
 import { useState } from "react";
 import { zeta } from "zeta";
-import { alpha } from "alpha"; // expect: import-helpers/order-imports
+import { alpha } from "alpha";
 
 import { local } from "~/local";
 

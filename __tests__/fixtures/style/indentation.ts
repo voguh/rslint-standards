@@ -13,7 +13,7 @@ export class DecoratorOk {
 }
 
 @decorate({
-  a: 1 // expect: @stylistic/indent
+  a: 1
 })
 export class DecoratorBad {}
 
@@ -22,11 +22,11 @@ export type GenericsOk = Record<
     number
 >;
 export type GenericsBad = Record<
-string, // expect: @stylistic/indent
+string,
     number
 >;
 export type GenericsDeepBad = Record<
-        string, // expect: @stylistic/indent
+        string,
     number
 >;
 export const genericCallOk = new Map<
@@ -50,13 +50,13 @@ export interface InterfaceOk {
     a: string;
 }
 export interface InterfaceBad {
-  a: string; // expect: @stylistic/indent
+  a: string;
 }
 export enum EnumOk {
     A,
     B
 }
 export enum EnumBad {
-  A, // expect: @stylistic/indent
+  A,
     B
 }

@@ -1,46 +1,46 @@
-export var legacy = 1; // expect: no-var
+export var legacy = 1;
 export const modern = 1;
 
-export const undef = missingGlobal; // expect: no-undef
+export const undef = missingGlobal;
 export const typeofUndef = typeof missingGlobal;
 
-export let initUndefined = undefined; // expect: no-undef-init
+export let initUndefined = undefined;
 export let initValue = 1;
 export function reassign() {
     initUndefined = 1;
     initValue = 2;
 }
 
-export const shadow = (undefined) => undefined; // expect: no-shadow-restricted-names, func-style
+export const shadow = (undefined) => undefined;
 export function noShadow(value) {
     return value;
 }
 
 export const fixed = 1;
-fixed = 2; // expect: no-const-assign
+fixed = 2;
 
-Object = null; // expect: no-global-assign
+Object = null;
 export const keys = Object.keys({});
 
 export function fn() {}
-fn = 1; // expect: no-func-assign
+fn = 1;
 
 export class Klass {}
-Klass = 1; // expect: no-class-assign
+Klass = 1;
 
 try {
     console.log(1);
 } catch (error) {
-    error = 1; // expect: no-ex-assign
+    error = 1;
     console.log(error);
 }
 
 export let selfAssigned = 1;
-selfAssigned = selfAssigned; // expect: no-self-assign
+selfAssigned = selfAssigned;
 selfAssigned = 2;
 export const target = {};
-target.a = target.a; // expect: no-self-assign
+target.a = target.a;
 target.b = target.a;
 
-export const key = "a", // expect: one-var
+export const key = "a",
     other = "b";

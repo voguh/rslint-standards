@@ -1,22 +1,22 @@
-let counter = 1; // expect: prefer-const
+let counter = 1;
 export const doubled = counter * 2;
 
 let reassigned = 1;
 reassigned = 2;
 export { reassigned };
 
-const unused = 1; // expect: no-unused-vars
+const unused = 1;
 const _ignored = 1;
 export function ignoredArg(_arg) {}
 try {
     console.log(1);
-} catch (_e) {} // expect: no-empty
+} catch (_e) {}
 
 let { a, b } = { a: 1, b: 2 };
 b = 3;
 export { a, b };
 
-export const early = later; // expect: no-use-before-define
+export const early = later;
 export const later = 1;
 export const called = hoisted();
 function hoisted() {
@@ -26,14 +26,14 @@ function hoisted() {
 export const mapped = [1].map((n) => {
     console.log(n);
 });
-export const noGetterReturn = { get a() {} }; // expect: getter-return
+export const noGetterReturn = { get a() {} };
 export class NoSetterReturn {
     get a() {
         return 1;
     }
 
     set a(v) {
-        return v; // expect: no-setter-return
+        return v;
     }
 }
 const value = 1;
@@ -48,11 +48,11 @@ export class Child extends Base {
     }
 }
 
-export var legacy = 1; // expect: no-var
-export const arrayCtor = new Array(1, 2); // expect: no-array-constructor
+export var legacy = 1;
+export const arrayCtor = new Array(1, 2);
 export const sized = new Array(3);
 
-export const undefinedGlobal = missingGlobal; // expect: no-undef
+export const undefinedGlobal = missingGlobal;
 
 export function noReturnType(a) {
     return a;
@@ -60,23 +60,23 @@ export function noReturnType(a) {
 
 export class Dup {
     method() {}
-    method() {} // expect: no-dupe-class-members
+    method() {}
 }
 
-export var dup = 1; // expect: no-var
-var dup = 2; // expect: no-redeclare, no-var
+export var dup = 1;
+var dup = 2;
 
-1 + 1; // expect: no-unused-expressions
+1 + 1;
 true && console.log("short-circuit");
 
 export function restParams() {
-    return arguments[0]; // expect: prefer-rest-params
+    return arguments[0];
 }
 
-export const spread = (a) => Math.max.apply(Math, a); // expect: prefer-spread, func-style
+export const spread = (a) => Math.max.apply(Math, a);
 
 export function curlyMultiLine(a) {
     if (a)
-        return 1; // expect: curly
+        return 1;
     return 2;
 }

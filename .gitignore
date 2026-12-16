@@ -1,2 +1,11 @@
-/dist/
+.env
+.env.*
+!.env.example
+
 /node_modules/
+/packages/common/dist/
+/packages/common/node_modules/
+/packages/eslint/node_modules/
+/packages/oxlint/dist/
+/packages/oxlint/node_modules/
+/packages/rslint/node_modules/

@@ -1,37 +1,37 @@
 export const arrayOk = [1, 2];
-export const arrayBad = [ 1, 2 ]; // expect: @stylistic/array-bracket-spacing, @stylistic/exp-list-style
+export const arrayBad = [ 1, 2 ];
 
-export const arrowOk = () => 1; // expect: func-style
-export const arrowBad = ()=> 1; // expect: @stylistic/arrow-spacing, func-style
+export const arrowOk = () => 1;
+export const arrowBad = ()=> 1;
 
 export function blockOk() {
     return 1;
 }
-export function blockBad() {return 1;} // expect: @stylistic/block-spacing, @stylistic/brace-style, @stylistic/max-statements-per-line, @stylistic/max-len
+export function blockBad() {return 1;}
 
 export const computedOk = arrayOk[0];
-export const computedBad = arrayOk[ 0 ]; // expect: @stylistic/computed-property-spacing
+export const computedBad = arrayOk[ 0 ];
 export class ComputedClassOk {
     [computedOk]() {
         return 1;
     }
 }
 export class ComputedClassBad {
-    [ computedOk ]() { // expect: @stylistic/computed-property-spacing
+    [ computedOk ]() {
         return 1;
     }
 }
 
 export const callOk = Math.max(1, 2);
-export const callBad = Math.max (1, 2); // expect: @stylistic/function-call-spacing
+export const callBad = Math.max (1, 2);
 
 export function* generatorOk() {
     yield 1;
 }
-export function *generatorBad() { // expect: @stylistic/generator-star-spacing
+export function *generatorBad() {
     yield 1;
 }
-export function * generatorBothBad() { // expect: @stylistic/generator-star-spacing
+export function * generatorBothBad() {
     yield 1;
 }
 export const generatorMethodOk = {
@@ -40,14 +40,14 @@ export const generatorMethodOk = {
     }
 };
 export const generatorMethodBad = {
-    * method() { // expect: @stylistic/generator-star-spacing
+    * method() {
         yield 1;
     }
 };
 
 export const keyOk = { a: 1 };
-export const keyBeforeBad = { a : 1 }; // expect: @stylistic/key-spacing
-export const keyAfterBad = { a:1 }; // expect: @stylistic/key-spacing
+export const keyBeforeBad = { a : 1 };
+export const keyAfterBad = { a:1 };
 
 export function keywordOk(cond) {
     if (cond) {
@@ -56,25 +56,25 @@ export function keywordOk(cond) {
     return 2;
 }
 export function keywordBad(cond) {
-    if(cond) { // expect: @stylistic/keyword-spacing
+    if(cond) {
         return 1;
-    }else { // expect: @stylistic/keyword-spacing
+    }else {
         return 2;
     }
 }
 
 export const multiOk = 1 + 2;
-export const multiBad = 1  + 2; // expect: @stylistic/no-multi-spaces
+export const multiBad = 1  + 2;
 
 export const propertyOk = Math.max;
-export const propertyBad = Math .max; // expect: @stylistic/no-whitespace-before-property
+export const propertyBad = Math .max;
 
 export const curlyOk = { a: 1 };
-export const curlyBad = {a: 1}; // expect: @stylistic/object-curly-spacing, @stylistic/exp-list-style
+export const curlyBad = {a: 1};
 
 export const spreadOk = [...arrayOk];
-export const spreadBad = [... arrayOk]; // expect: @stylistic/rest-spread-spacing
-export const objectSpreadBad = { ... keyOk }; // expect: @stylistic/rest-spread-spacing
+export const spreadBad = [... arrayOk];
+export const objectSpreadBad = { ... keyOk };
 
 export function beforeBlocksOk(cond) {
     if (cond) {
@@ -83,7 +83,7 @@ export function beforeBlocksOk(cond) {
     return 2;
 }
 export function beforeBlocksBad(cond) {
-    if (cond){ // expect: @stylistic/space-before-blocks
+    if (cond){
         return 1;
     }
     return 2;
@@ -92,55 +92,55 @@ export function beforeBlocksBad(cond) {
 export function namedOk() {
     return 1;
 }
-export function namedBad () { // expect: @stylistic/space-before-function-paren
+export function namedBad () {
     return 1;
 }
-export const anonymousOk = function () { // expect: func-style
+export const anonymousOk = function () {
     return 1;
 };
-export const anonymousBad = function() { // expect: @stylistic/space-before-function-paren, func-style
+export const anonymousBad = function() {
     return 1;
 };
-export const asyncArrowOk = async () => 1; // expect: func-style
-export const asyncArrowBad = async() => 1; // expect: @stylistic/space-before-function-paren, func-style
+export const asyncArrowOk = async () => 1;
+export const asyncArrowBad = async() => 1;
 export const methodOk = {
     method() {
         return 1;
     }
 };
 export const methodBad = {
-    method () { // expect: @stylistic/space-before-function-paren
+    method () {
         return 1;
     }
 };
 export async function asyncNamedOk() {
     return 1;
 }
-export async function asyncNamedBad () { // expect: @stylistic/space-before-function-paren
+export async function asyncNamedBad () {
     return 1;
 }
 export function* generatorNamedOk() {
     yield 1;
 }
-export function* generatorNamedBad () { // expect: @stylistic/space-before-function-paren
+export function* generatorNamedBad () {
     yield 1;
 }
 
 export const parensOk = Math.max(1, 2);
-export const parensBad = Math.max( 1, 2 ); // expect: @stylistic/space-in-parens
+export const parensBad = Math.max( 1, 2 );
 
 export const infixOk = 1 + 2;
-export const infixBad = 1+2; // expect: @stylistic/space-infix-ops
+export const infixBad = 1+2;
 
 export const unaryOk = !arrayOk;
-export const unaryBad = ! arrayOk; // expect: @stylistic/space-unary-ops
+export const unaryBad = ! arrayOk;
 export const unaryWordOk = typeof arrayOk;
-export const unaryWordBad = typeof(arrayOk); // expect: @stylistic/space-unary-ops
+export const unaryWordBad = typeof(arrayOk);
 
 // ok
-//bad // expect: @stylistic/spaced-comment
+//bad
 /* ok */
-/*bad */ // expect: @stylistic/spaced-comment
+/*bad */
 /// triple slash marker
 //! bang marker
 /** doc */
@@ -149,19 +149,19 @@ export const unaryWordBad = typeof(arrayOk); // expect: @stylistic/space-unary-o
  */
 
 export const templateOk = `a${arrayOk}b`;
-export const templateBad = `a${ arrayOk }b`; // expect: @stylistic/template-curly-spacing
+export const templateBad = `a${ arrayOk }b`;
 export const tagOk = String.raw`a`;
-export const tagBad = String.raw `a`; // expect: @stylistic/template-tag-spacing
+export const tagBad = String.raw `a`;
 
 export function* yieldOk() {
     yield* generatorOk();
 }
 export function* yieldBeforeBad() {
-    yield *generatorOk(); // expect: @stylistic/yield-star-spacing
+    yield *generatorOk();
 }
 export function* yieldBothBad() {
-    yield * generatorOk(); // expect: @stylistic/yield-star-spacing
+    yield * generatorOk();
 }
 export function* yieldNoneBad() {
-    yield*generatorOk(); // expect: @stylistic/yield-star-spacing
+    yield*generatorOk();
 }

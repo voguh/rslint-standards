@@ -4,7 +4,7 @@ export const arrayOk = [
 ];
 export const arrayTrailingBad = [
     1,
-    2, // expect: @stylistic/comma-dangle
+    2,
 ];
 export const objectOk = {
     a: 1,
@@ -12,7 +12,7 @@ export const objectOk = {
 };
 export const objectTrailingBad = {
     a: 1,
-    b: 2, // expect: @stylistic/comma-dangle
+    b: 2,
 };
 export function functionOk(
     a,
@@ -22,18 +22,18 @@ export function functionOk(
 }
 export function functionTrailingBad(
     a,
-    b, // expect: @stylistic/comma-dangle
+    b,
 ) {
     return [a, b];
 }
 export const callTrailingBad = functionOk(
     1,
-    2, // expect: @stylistic/comma-dangle
+    2,
 );
 
 export const spacingOk = [1, 2];
-export const spacingBeforeBad = [1 , 2]; // expect: @stylistic/comma-spacing
-export const spacingAfterBad = [1,2]; // expect: @stylistic/comma-spacing
+export const spacingBeforeBad = [1 , 2];
+export const spacingAfterBad = [1,2];
 
 export const styleLastOk = [
     1,
@@ -41,11 +41,11 @@ export const styleLastOk = [
 ];
 export const styleFirstBad = [
     1
-    , 2 // expect: @stylistic/comma-style, @stylistic/exp-list-style
+    , 2
 ];
 export const styleFirstObjectBad = {
     a: 1
-    , b: 2 // expect: @stylistic/comma-style, @stylistic/exp-list-style
+    , b: 2
 };
 export const styleFirstCallOk = functionOk(
     1

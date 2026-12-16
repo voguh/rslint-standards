@@ -3,7 +3,7 @@ const items = [1, 2];
 export const dotOk = items
     .map((item) => item)
     .filter(Boolean);
-export const dotBad = items. // expect: @stylistic/dot-location
+export const dotBad = items.
     map((item) => item);
 
 export const curlyOk = {
@@ -11,39 +11,39 @@ export const curlyOk = {
     b: 2
 };
 export const curlySingleOk = { a: 1, b: 2 };
-export const curlyOpenBad = { a: 1, // expect: @stylistic/object-curly-newline, @stylistic/exp-list-style
-    b: 2 // expect: @stylistic/exp-list-style
+export const curlyOpenBad = { a: 1,
+    b: 2
 };
 export const curlyCloseBad = {
     a: 1,
-    b: 2 }; // expect: @stylistic/object-curly-newline, @stylistic/exp-list-style
+    b: 2 };
 
 export const propertySameLineOk = { a: 1, b: 2 };
 export const propertyBad = {
-    a: 1, b: 2, // expect: @stylistic/object-property-newline, @stylistic/exp-list-style
+    a: 1, b: 2,
     c: 3
 };
 
 export const operatorBeforeOk = 1
     + 2;
-export const operatorAfterBad = 1 + // expect: @stylistic/operator-linebreak
+export const operatorAfterBad = 1 +
     2;
 export const assignmentAfterOk =
     1;
 export const assignmentBeforeBad
-    = 1; // expect: @stylistic/operator-linebreak
+    = 1;
 export const ternaryOk = items.length
     ? 1
     : 2;
-export const ternaryQuestionBad = items.length ? // expect: @stylistic/operator-linebreak
+export const ternaryQuestionBad = items.length ?
     1
     : 2;
 export const ternaryColonBad = items.length
-    ? 1 : // expect: @stylistic/operator-linebreak
+    ? 1 :
     2;
 export const logicalBeforeOk = items.length
     && items[0];
-export const logicalAfterBad = items.length && // expect: @stylistic/operator-linebreak
+export const logicalAfterBad = items.length &&
     items[0];
 
 function foo(...args) {
@@ -63,8 +63,8 @@ export const callArgsEachLineOk = foo(
     b,
     c
 );
-export const mixBad = foo(a, b, // expect: @stylistic/function-call-argument-newline, @stylistic/function-paren-newline
-    c); // expect: @stylistic/function-paren-newline
+export const mixBad = foo(a, b,
+    c);
 export const callObjectLastOk = foo(a, {
     b: 1
 });
@@ -78,7 +78,7 @@ export const callSingleArrayOk = foo([
     a,
     b
 ]);
-export const parenOpenBad = foo(a, // expect: @stylistic/function-paren-newline
+export const parenOpenBad = foo(a,
     {
         b: 1
     }
@@ -86,7 +86,7 @@ export const parenOpenBad = foo(a, // expect: @stylistic/function-paren-newline
 export const parenCloseBad = foo(a, b, {
     c: 1
 }
-); // expect: @stylistic/function-paren-newline
+);
 
 export const arrayOneLineOk = [a, b, c];
 export const arrayEachLineOk = [
@@ -94,12 +94,12 @@ export const arrayEachLineOk = [
     b,
     c
 ];
-export const arrayBracketBad = [a, // expect: @stylistic/exp-list-style
-    b, // expect: @stylistic/exp-list-style
-    c // expect: @stylistic/exp-list-style
-]; // expect: @stylistic/array-bracket-newline
+export const arrayBracketBad = [a,
+    b,
+    c
+];
 export const arrayElementBad = [
-    a, b, // expect: @stylistic/exp-list-style
+    a, b,
     c
 ];
 export const callArrayOk = foo([

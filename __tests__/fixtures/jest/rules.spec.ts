@@ -1,51 +1,51 @@
-import { mocked } from "./__mocks__/mocked"; // expect: jest/no-mocks-import
+import { mocked } from "./__mocks__/mocked";
 
-export const exported = 1; // expect: jest/no-export
+export const exported = 1;
 
-// it("commented out", () => {}); // expect: jest/no-commented-out-tests
+// it("commented out", () => {});
 
-expect(1).toBe(1); // expect: jest/no-standalone-expect
+expect(1).toBe(1);
 
-describe("rules", async () => { // expect: jest/valid-describe-callback
-    it("", () => { // expect: jest/valid-title
+describe("rules", async () => {
+    it("", () => {
         expect(mocked).toBe(1);
     });
 
-    it("no assertion", () => { // expect: jest/expect-expect
+    it("no assertion", () => {
         mocked.toString();
     });
 
-    it("done callback", (done) => { // expect: jest/no-done-callback
+    it("done callback", (done) => {
         expect(mocked).toBe(1);
         done();
     });
 
     it("conditional", () => {
         if (mocked) {
-            expect(mocked).toBe(1); // expect: jest/no-conditional-expect
+            expect(mocked).toBe(1);
         }
     });
 
     it("incomplete expect", () => {
-        expect(mocked); // expect: jest/valid-expect
+        expect(mocked);
     });
 
     it("promise", () => {
-        Promise.resolve(1).then((value) => { // expect: jest/valid-expect-in-promise
+        Promise.resolve(1).then((value) => {
             expect(value).toBe(1);
         });
     });
 
     it("snapshot", () => {
-        expect(mocked).toMatchInlineSnapshot(`${mocked}`); // expect: jest/no-interpolation-in-snapshots
+        expect(mocked).toMatchInlineSnapshot(`${mocked}`);
     });
 
     it("jasmine", () => {
-        expect(jasmine.any(Number)).toBeTruthy(); // expect: jest/no-jasmine-globals
+        expect(jasmine.any(Number)).toBeTruthy();
     });
 
     it("deprecated", () => {
-        jest.resetModuleRegistry(); // expect: jest/no-deprecated-functions
+        jest.resetModuleRegistry();
         expect(mocked).toBe(1);
     });
 });

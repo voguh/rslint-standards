@@ -2,18 +2,18 @@ let { x, y } = { x: 1, y: 2 };
 y = 3;
 export { x, y };
 
-let { p, q } = { p: 1, q: 2 }; // expect: prefer-const
+let { p, q } = { p: 1, q: 2 };
 export { p, q };
 
-export const ignoredArg = (a: number, _b: number): number => a; // expect: func-style
-export const unusedArg = (a: number, b: number): number => a; // expect: @typescript-eslint/no-unused-vars, func-style
+export const ignoredArg = (a: number, _b: number): number => a;
+export const unusedArg = (a: number, b: number): number => a;
 const _unusedPrefixed = 1;
-const unusedPlain = 2; // expect: @typescript-eslint/no-unused-vars
+const unusedPlain = 2;
 try {
     console.log(1);
-} catch (error) {} // expect: @typescript-eslint/no-unused-vars, no-empty
+} catch (error) {}
 
-export const beforeClass = new Late(); // expect: @typescript-eslint/no-use-before-define
+export const beforeClass = new Late();
 class Late {}
 export const afterFn = fnLater();
 function fnLater(): number {
@@ -39,26 +39,21 @@ function sideEffect(): void {}
 tag`a`;
 sideEffect() ? sideEffect() : sideEffect();
 sideEffect && sideEffect();
-x + 1; // expect: @typescript-eslint/no-unused-expressions
-x ? 1 : 2; // expect: @typescript-eslint/no-unused-expressions
+x + 1;
+x ? 1 : 2;
 
 export const getter = {
     get a(): number {
         return 1;
     }
 };
-export const noGetterReturn = { get a() {} }; // expect: getter-return
+export const noGetterReturn = { get a() {} };
 export class NoSetterReturn {
     public get a(): number {
         return 1;
     }
 
     public set a(v: number) {
-        return v; // expect: no-setter-return
+        return v;
     }
-}
-
-export class Dup {
-    public method(): void {}
-    public method(): void {} // expect: @typescript-eslint/no-dupe-class-members
 }

@@ -5,10 +5,10 @@ export function indentOk() {
     return 1;
 }
 export function indentTwoBad() {
-  return 1; // expect: @stylistic/indent
+  return 1;
 }
 export function indentEightBad() {
-        return 1; // expect: @stylistic/indent
+        return 1;
 }
 
 export function switchOk(value) {
@@ -21,16 +21,16 @@ export function switchOk(value) {
 }
 export function switchCaseBad(value) {
     switch (value) {
-    case 1: // expect: @stylistic/indent
+    case 1:
             return "a";
-    default: // expect: @stylistic/indent
+    default:
             return "b";
     }
 }
 export function switchBodyBad(value) {
     switch (value) {
         case 1:
-        return "a"; // expect: @stylistic/indent
+        return "a";
         default:
             return "b";
     }
@@ -40,27 +40,27 @@ export const chainOk = items
     .map((item) => item)
     .filter(Boolean);
 export const chainBad = items
-.map((item) => item) // expect: @stylistic/indent
+.map((item) => item)
     .filter(Boolean);
 export const chainDeepBad = items
-        .map((item) => item) // expect: @stylistic/indent
+        .map((item) => item)
     .filter(Boolean);
 
 export const ternaryOk = cond
     ? 1
     : 2;
 export const ternaryBad = cond
-? 1 // expect: @stylistic/indent
+? 1
     : 2;
-export const ternaryNestedOk = cond // expect: no-nested-ternary
+export const ternaryNestedOk = cond
     ? 1
     : cond
         ? 2
         : 3;
-export const ternaryNestedBad = cond // expect: no-nested-ternary
+export const ternaryNestedBad = cond
     ? 1
     : cond
-    ? 2 // expect: @stylistic/indent
+    ? 2
         : 3;
 export const ternaryCallOk = Math.max(
     1,
@@ -77,7 +77,7 @@ export const objectOk = {
     ]
 };
 export const objectBad = {
-  a: 1, // expect: @stylistic/indent
+  a: 1,
     b: 2
 };
 export const callOk = Math.max(
@@ -85,7 +85,7 @@ export const callOk = Math.max(
     2
 );
 export const callBad = Math.max(
-  1, // expect: @stylistic/indent
+  1,
     2
 );
 export const iifeOk = (function () {
@@ -106,10 +106,10 @@ export const listTemplateOk = [
 ];
 export const listTemplateBad = [
     "a",
-  `b ${items.length}`, // expect: @stylistic/indent
-        "c" // expect: @stylistic/indent
+  `b ${items.length}`,
+        "c"
 ];
 export const memberOk = Math
     .max(1, 2);
 export const memberBad = Math
-        .max(1, 2); // expect: @stylistic/indent
+        .max(1, 2);

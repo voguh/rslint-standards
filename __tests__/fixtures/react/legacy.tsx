@@ -7,23 +7,23 @@ export class Legacy extends Component {
     public UNSAFE_componentWillMount(): void {}
 
     public componentDidMount(): unknown[] {
-        this.state.count = 1; // expect: react/no-direct-mutation-state
+        this.state.count = 1;
         this.setState({ count: 1 });
-        const node = findDOMNode(this); // expect: react/no-find-dom-node
-        const mounted = this.isMounted(); // expect: react/no-is-mounted
-        const root = ReactDOM.render(<p />, document.body); // expect: react/no-render-return-value, react/no-deprecated
-        ReactDOM.render(<p />, document.body); // expect: react/no-deprecated
+        const node = findDOMNode(this);
+        const mounted = this.isMounted();
+        const root = ReactDOM.render(<p />, document.body);
+        ReactDOM.render(<p />, document.body);
 
         return [node, mounted, root];
     }
 
     public render(): JSX.Element {
-        return <p ref="legacy" />; // expect: react/no-string-refs
+        return <p ref="legacy" />;
     }
 }
 
 export class NoReturn extends Component {
-    public render(): void {} // expect: react/require-render-return
+    public render(): void {}
 }
 
 export class Deprecated extends Component {

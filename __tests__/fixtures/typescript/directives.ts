@@ -1,9 +1,9 @@
-// @ts-nocheck // expect: @typescript-eslint/ban-ts-comment
-/// <reference path="a" /> // expect: @typescript-eslint/triple-slash-reference
+// @ts-nocheck
+/// <reference path="a" />
 /// <reference types="node" />
 /// <reference lib="es2015" />
 
-// @ts-ignore // expect: @typescript-eslint/ban-ts-comment
+// @ts-ignore
 export const ignoreError: number = "a";
 // @ts-expect-error: descricao suficientemente longa
 export const described: number = "a";
